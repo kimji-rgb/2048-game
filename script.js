@@ -7,10 +7,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const gameMessageText = gameMessage.querySelector('p');
     
     const newGameBtn = document.getElementById('new-game-btn');
+    const undoBtn = document.getElementById('undo-btn');
     const retryBtn = document.querySelector('.retry-button');
     const keepPlayingBtn = document.querySelector('.keep-playing-button');
+    const themeToggle = document.getElementById('theme-toggle');
+    
+    // 다크모드 설정
+    const savedTheme = localStorage.getItem('2048Theme') || 'light';
+    if (savedTheme === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        themeToggle.checked = true;
+    }
+    
+    themeToggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+            document.body.setAttribute('data-theme', 'dark');
+            localStorage.setItem('2048Theme', 'dark');
+        } else {
+            document.body.removeAttribute('data-theme');
+            localStorage.setItem('2048Theme', 'light');
+        }
+    });
     
     let grid = [];
+    let history = [];
     let score = 0;
     let bestScore = localStorage.getItem('2048BestScore') || 0;
     bestScoreElement.textContent = bestScore;
@@ -27,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     function initGame() {
         grid = Array(4).fill(null).map(() => Array(4).fill(null));
+        history = [];
         score = 0;
         updateScore(0);
         won = false;
@@ -179,6 +200,12 @@ document.addEventListener('DOMContentLoaded', () => {
         let moved = false;
         let scoreAddition = 0;
         
+        // 이동 전 상태 저장 (Undo 기능용)
+        const stateBefore = {
+            grid: grid.map(row => row.map(cell => cell ? { value: cell.value } : null)),
+            score: score
+        };
+        
         // 이전 병합 정보 초기화
         for (let r = 0; r < 4; r++) {
             for (let c = 0; c < 4; c++) {
@@ -245,6 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         if (moved) {
+            history.push(stateBefore);
             updateDOM();
             if (scoreAddition > 0) {
                 updateScore(scoreAddition);
@@ -343,7 +371,36 @@ document.addEventListener('DOMContentLoaded', () => {
         gameMessage.className = 'game-message active game-won';
     }
     
+    function undo() {
+        if (history.length === 0 || over) return;
+        if (won && !keepPlaying) return;
+        
+        const previousState = history.pop();
+        
+        tileContainer.innerHTML = '';
+        
+        for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+                const prevCell = previousState.grid[r][c];
+                if (prevCell) {
+                    grid[r][c] = {
+                        r: r,
+                        c: c,
+                        value: prevCell.value,
+                        element: createTileElement(r, c, prevCell.value)
+                    };
+                } else {
+                    grid[r][c] = null;
+                }
+            }
+        }
+        
+        score = previousState.score;
+        scoreElement.textContent = score;
+    }
+    
     newGameBtn.addEventListener('click', initGame);
+    undoBtn.addEventListener('click', undo);
     retryBtn.addEventListener('click', initGame);
     keepPlayingBtn.addEventListener('click', () => {
         keepPlaying = true;

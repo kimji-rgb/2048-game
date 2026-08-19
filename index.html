@@ -8,6 +8,13 @@
 </head>
 <body>
     <div class="container">
+        <div class="top-bar">
+            <span class="theme-label">Dark Mode</span>
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
         <div class="header">
             <h1 class="title">2048</h1>
             <div class="scores">
@@ -24,7 +31,10 @@
         </div>
         <div class="controls">
             <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
-            <button id="new-game-btn" class="restart-btn">New Game</button>
+            <div class="action-buttons">
+                <button id="undo-btn" class="action-btn">Undo</button>
+                <button id="new-game-btn" class="action-btn restart-btn">New Game</button>
+            </div>
         </div>
         
         <div class="game-board">
