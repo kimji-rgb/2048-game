@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">2048</h1>
+            <div class="scores">
+                <div class="score-box">
+                    <div class="score-title">SCORE</div>
+                    <div id="score" class="score-value">0</div>
+                    <div id="score-addition" class="score-addition"></div>
+                </div>
+                <div class="score-box">
+                    <div class="score-title">BEST</div>
+                    <div id="best-score" class="score-value">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="controls">
+            <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
+            <button id="new-game-btn" class="restart-btn">New Game</button>
+        </div>
+        
+        <div class="game-board">
+            <div class="grid-container" id="grid-container">
+                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+                <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            </div>
+            <div class="tile-container" id="tile-container"></div>
+            
+            <div id="game-message" class="game-message">
+                <p></p>
+                <div class="lower">
+                    <button class="retry-button">Try again</button>
+                    <button class="keep-playing-button">Keep going</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
